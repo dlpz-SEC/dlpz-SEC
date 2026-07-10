@@ -239,8 +239,7 @@ Automated alert enrichment pipeline that queries VirusTotal for file hash reputa
 ## Certifications
 
 <div>
-    <img src="https://img.shields.io/badge/-Google_Cybersecurity_Certificate-34A853?&style=for-the-badge&logo=Google&logoColor=white" />
-    <img src="https://img.shields.io/badge/-CompTIA_Security%2B_(In_Progress)-FF0000?&style=for-the-badge&logo=CompTIA&logoColor=white" />
+    <img src="https://img.shields.io/badge/-CompTIA_Security%2B_-FF0000?&style=for-the-badge&logo=CompTIA&logoColor=white" />
 </div>
 
 ---

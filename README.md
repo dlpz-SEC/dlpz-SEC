@@ -34,7 +34,7 @@ Key Components
 - Triage-only by design — no automated execution path; the 6-layer safety-gate config (kill switch, dry-run default, explicit execution flag) is surfaced read-only, reserved for a future execution layer
 - SQLite audit log, false-positive (FP) registry with auto-promotion, and per-user baseline store
 - 272-test suite (13 files) covering engine, Wazuh adapter, geo, decision policy, threat intel, schema-migration contract, LLM assist, audit log, and SQL-injection layers
-- Status: Triage-only MVP complete; deployed on Render (Railway in progress).
+- Status: Triage-only MVP complete; deployed on Railway.
 ---
 
 ### [Detection-as-Code Pipeline](https://github.com/dlpz-SEC/detection-as-code)

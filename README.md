@@ -253,7 +253,6 @@ Data Science & Computer Science
 
 ## Currently Working On
 
-- CompTIA Security+ certification
 - AI/ML security research within the MITRE ATLAS framework
 - Finalizing remaining ADTE roadmap items: real Sentinel REST API integration, batch processing mode, KQL rule pack, and SOAR-ready JSON action output for open-source orchestration tools
 

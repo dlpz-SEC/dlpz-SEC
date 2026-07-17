@@ -16,62 +16,68 @@ I'm building toward a career centered on detection engineering and AI security r
 
 ## Featured Projects
 
-## [ADTE — Autonomous Detection & Triage Engine](https://github.com/dlpz-SEC/adte-detection-triage-engine)
-`Multi-Source SIEM` `Python` `Flask` `React` `Pytest` `Detection Engineering` `SOC Automation` `NIST 800-61`
+### [ADTE — Autonomous Detection & Triage Engine](https://github.com/dlpz-SEC/adte-detection-triage-engine)
 
-Deterministic, source-agnostic triage engine for security incidents — ingests Wazuh Indexer (live OpenSearch) and Sentinel-format JSON (synthetic) — with 5-signal weighted scoring, advisory LLM-assisted summaries, explainable verdicts, and a triage-only design (recommends actions, never executes them).
+`Multi-Source SIEM` `Python` `Flask` `React` `Pytest` `Detection Engineering` `SOC Automation` `MITRE ATT&CK` `NIST 800-61`
 
-Key Components
+Deterministic, source-agnostic triage engine for security incidents. Ingests live Wazuh Indexer (OpenSearch) alerts and Sentinel-format JSON, scores incidents 0-100 across 5 weighted signals plus 2 additive signals, correlates related alerts into cases, and produces explainable verdicts with per-signal rationale. Triage-only by design: it recommends actions, never executes them.
 
-- OCSF-inspired normalized incident schema — source-agnostic events[] with required per-event type, vendor-neutral auth_status/event_risk, top-level source, and engine-derived severity (input severity rejected)
-- Pluggable source-adapter interface — live Wazuh Indexer (OpenSearch, port 9200); Sentinel ingested as normalized incident-format JSON (no live API)
-- 5-signal weighted scoring — impossible travel, MFA fatigue, IP reputation, device novelty, login-hour anomaly — with proportional redistribution when a signal is unavailable
-- Flask REST API — 14 /api/* endpoints with RBAC, per-client rate limiting, and a CORS + CSRF-origin policy
-- Single-file React SPA (app.jsx → esbuild bundle) — 9-view sidebar UI with Chart.js, dark/light theme, and cross-view IP navigation
-- LLM-assisted narrative summaries via Claude (Anthropic SDK) — advisory only, never alters the verdict; deterministic fallback when no key is set
-- Threat intel integrations: AbuseIPDB, VirusTotal, AlienVault OTX (all server-side only)
-- MITRE ATT&CK technique mapping per signal and NIST 800-61 structured report generation
-- Triage-only by design — no automated execution path; the 6-layer safety-gate config (kill switch, dry-run default, explicit execution flag) is surfaced read-only, reserved for a future execution layer
-- SQLite audit log, false-positive (FP) registry with auto-promotion, and per-user baseline store
-- 272-test suite (13 files) covering engine, Wazuh adapter, geo, decision policy, threat intel, schema-migration contract, LLM assist, audit log, and SQL-injection layers
-- Status: Triage-only MVP complete; deployed on Railway.
+**Key Components**
+
+- OCSF-inspired normalized incident schema: source-agnostic `events[]` with required per-event `type`, vendor-neutral `auth_status`/`event_risk`, top-level `source`, engine-derived severity (input severity rejected)
+- Pluggable source adapters: live Wazuh Indexer (OpenSearch), Sentinel incident-format JSON, and multi-format auto-detection on `/api/triage` (raw Wazuh or Sentinel alerts accepted directly)
+- 5-signal weighted scoring (impossible travel, MFA fatigue, IP reputation, device novelty, login-hour anomaly) with proportional redistribution when a signal is unavailable
+- 2 additive signals, aggravators only: file reputation (up to +40, from embedded Wazuh/VirusTotal verdicts or hash lookup) and cluster context (up to +15, from correlated cases); solo non-file alerts score byte-identically to the 5-signal core
+- Alert correlation and case management: rolling-window entity correlation on IP, user, and file hash, with ATT&CK kill-chain detection across case members
+- Wazuh FIM/VirusTotal malware-pipeline integration: triages file-integrity and malware-conviction alerts and correlates the same hash across hosts into one campaign case
+- MITRE ATT&CK end-to-end: native ingestion from Wazuh `rule.mitre.id`, a 42-entry technique/sub-technique map, and per-technique provenance in every verdict; NIST 800-61 phase on every report
+- Flask REST API: 24 routes with RBAC, per-route rate limiting, and CORS + CSRF-origin policy; batch triage endpoint with per-alert error isolation
+- React SPA (9 views, esbuild bundle) with Chart.js, dark/light theme, and cross-view IP navigation
+- LLM-assisted narrative summaries via Claude (Anthropic SDK): advisory only, never alters the verdict, deterministic fallback when no key is set
+- Threat intel enrichment: AbuseIPDB, VirusTotal, AlienVault OTX (server-side only, bounded cache and per-provider quotas)
+- SQLite verdict audit log, analyst FP/TP feedback loop with FP-registry auto-promotion, adversarial prompt-injection test suite
+- 669-test suite (34 files) with golden-pinned verdict parity that fails CI on a 1-point scoring drift
+
+**Status:** Active development. Deployed on Railway.
+
 ---
 
 ### [Detection-as-Code Pipeline](https://github.com/dlpz-SEC/detection-as-code)
-`GitHub Actions` `Sigma Rules` `Python` `CI/CD` `Infrastructure as Code`
 
-Building a version-controlled detection engineering workflow. Detection rules are written as code, validated through automated testing, and deployed via CI/CD pipeline. Enables rapid iteration, peer review of detection logic, and rollback capabilities when rules cause false positives.
+`GitHub Actions` `Sigma Rules` `Python` `CI/CD` `MITRE ATT&CK`
 
-**Key Components:**
-- Sigma rule development and conversion
-- GitHub Actions for automated rule validation
-- Python-based rule testing framework
-- Version control for detection rule lifecycle
+Version-controlled detection engineering workflow. Sigma rules are written as code, validated and behaviorally tested in CI, converted to SIEM query languages, and tracked against MITRE ATT&CK with confidence weighting. Enables peer review of detection logic and rollback when rules cause false positives.
+
+**Key Components**
+
+- Rule lifecycle gating: draft → experimental → production → deprecated, with CI requirements per state
+- Behavioral testing in two tiers: offline evaluation against true-positive and benign log samples on every PR, plus functional verification against a live Wazuh engine via the Manager API
+- Multi-SIEM conversion: Splunk SPL and Microsoft Sentinel KQL via a parallel CI matrix
+- Confidence-weighted MITRE ATT&CK coverage report and Navigator layer, regenerated on merge
+- Production-rule manifest export consumed by ADTE, joining live Wazuh alerts back to rule confidence, tuning notes, and techniques
 
 **Status:** In Development
 
 ---
 
 ### [SOC Threat Hunting Lab](https://github.com/dlpz-SEC/soc-threat-hunting-lab)
-`SQLite` `Behavioral Baselines` `Anomaly Detection` `SOC Workflow`
 
-A simulated SOC investigation environment focused on **analytical tradecraft**. This lab demonstrates a complete threat hunting lifecycle, from raw telemetry to incident triage. Using SQL-based detection engineering on synthetic enterprise data, it identifies high-risk anomalies including credential theft, impossible travel, and post-termination activity.
+`SQLite` `SQL` `Sigma` `KQL` `Behavioral Baselines` `MITRE ATT&CK`
 
-**Key Components:**
+Deterministic, version-controlled threat hunting over synthetic enterprise data. Seven SQL detections with planted ground truth, so detection performance is measured (0.94 precision, 1.00 recall) rather than asserted. Covers the full lifecycle from baseline enumeration through triage and data-integrity validation.
 
-* **Behavioral Baselining:** Statistical profiling of geographic footprints and user-to-asset relationships.
-* **Detection Engineering:** SQL logic designed to surface brute-force success and lateral movement.
-* **Triage & Prioritization:** Automated risk-scoring matrix categorized by severity and required SLA.
-* **Asset Integrity Validation:** Cross-referencing active inventory to prevent containment errors.
+**Key Components**
+
+- Behavioral baselining: per-user geographic and login-hour windows learned from data, with department and global fallbacks
+- Seven ATT&CK-tagged detections: unfamiliar country, velocity-gated impossible travel, after-hours access, brute-force success, password spray, failed brute force, and terminated-account activity
+- Measured performance: precision and recall computed against planted ground truth by script; CI fails if the published metrics go stale
+- Triage queue with severity prioritization and static threat-intel enrichment mirroring ADTE's offline intel ranges
+- Asset integrity validation: orphan-device and inventory-mismatch checks so containment never targets the wrong machine
+- SIEM translations: Sigma rules plus Splunk SPL and KQL hunting queries
+- ADTE handoff: flagged findings scored through ADTE's actual engine offline, comparing manual severities to deterministic 0-100 verdicts
+- 46-test pytest suite gated by GitHub Actions
 
 **Status:** In Development
-
----
-
-### [Wazuh SIEM + VirusTotal Integration](https://github.com/dlpz-SEC/Wazuh-SIEM-automation-lab)
-`Wazuh` `VirusTotal API` `Python` `Automated Enrichment`
-
-Automated alert enrichment pipeline that queries VirusTotal for file hash reputation data when Wazuh generates alerts. Reduces manual IOC lookups and adds threat context directly to alert metadata.
 
 ---
 

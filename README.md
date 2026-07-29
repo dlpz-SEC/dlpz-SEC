@@ -8,7 +8,7 @@ As a Computer Science and Data Science student, I bridge the gap between traditi
 
 ## Career Focus
 
-**Target Role:** Detection Engineer | AI/ML Security Researcher
+**Target Role:** IT Specialist | SOC Analyst | Detection Engineer | AI/ML Security Researcher
 
 I'm building toward a career centered on detection engineering and AI security research. My work focuses on replacing manual SOC workflows with version-controlled, deterministic systems, and extending that engineering mindset into securing AI systems against adversarial threats. Near-term, I'm targeting detection engineering and security automation roles where I can ship detection logic as code, not tickets. Longer-term, I'm positioning toward AI/ML security, specifically applying detection engineering principles to adversarial ML, prompt injection, and LLM threat modeling within the MITRE ATLAS framework.
 

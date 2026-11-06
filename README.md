@@ -1,8 +1,6 @@
 # Hello, I'm David
 
-<a href="https://www.linkedin.com/in/david-l-59a650369/">
-  <img src="https://img.shields.io/badge/LinkedIn-0072b1?style=for-the-badge&logo=linkedin&logoColor=white" />
-</a>
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0072b1?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dlpzsec/)   
 
 As a Computer Science and Data Science student, I bridge the gap between traditional Security Operations and modern software engineering. My focus is on replacing manual, repetitive triage with version-controlled detection pipelines and deterministic, explainable verdicts that cut alert fatigue.
 

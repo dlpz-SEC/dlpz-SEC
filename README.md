@@ -128,12 +128,10 @@ Authentication threat hunting over a synthetic enterprise dataset. Seven SQL det
 ## Education
 
 **Santa Barbara City College**
-A.S., Computer Science (expected 2028)
+A.S., Computer Science (expected December 2027)
 
 ---
 
 ## Currently Working On
 
 - ADTE roadmap: CLI batch mode, Incident Drill UI, a KQL rule pack for upstream detection, and SOAR-ready JSON action output
-  <i>Open to Detection Engineering and AI/ML Security Research opportunities</i>
-</p>
